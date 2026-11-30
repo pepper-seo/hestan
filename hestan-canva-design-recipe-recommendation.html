@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -63,10 +63,11 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 .countdown div + div{border-left:1px solid #8b8b8b}
 .countdown b{display:block;font-family:var(--serif);font-weight:400;font-size:17px}
 .countdown span{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#555}
-/* REC 1 slim countdown */
-.cd-slim{background:var(--ink);color:#fff;text-align:center;font-size:11.5px;padding:7px var(--gutter);letter-spacing:.03em}
-.cd-slim b{color:#ffb380;font-variant-numeric:tabular-nums}
-.cd-slim a{color:#fff;font-weight:600;margin-left:10px}
+/* REC 1 sale label above the (unchanged) countdown */
+.cd-label{background:var(--bg);text-align:center;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#555;padding-top:12px}
+.cd-label span{margin:0 6px}
+.cd-label a{color:inherit;font-weight:600;text-decoration:underline}
+.cd-label + .countdown{padding-top:8px}
 
 /* Recipe hero */
 .rhero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,28px);padding-block:24px 40px}
@@ -192,34 +193,49 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 /* REC 12 FAQ / REC 13 reviews */
 .block{border-top:1px solid var(--line);padding-block:46px 30px;scroll-margin-top:60px}
 .block h2{font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.6vw,30px);margin:0 0 16px}
-.faq{max-width:860px;border-top:1px solid var(--orange-dark)}
-.faq details{border-bottom:1px solid var(--orange-dark)}
-.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:14px 4px;font-size:14px;font-weight:500}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";color:var(--orange);font-weight:600;font-size:18px;line-height:1}
-.faq details[open] summary::after{content:"−"}
-.faq .ans{padding:0 4px 16px;font-size:13px;line-height:1.75;color:#444;max-width:75ch}
-.rv-top{display:grid;grid-template-columns:200px minmax(0,1fr) 300px;gap:28px;align-items:center;background:var(--bg);padding:22px 26px;margin-bottom:18px}
-.rv-top .big{font-family:var(--serif);font-size:48px;line-height:1;text-align:center}
-.rv-top .stars{color:var(--orange);font-size:17px;text-align:center;letter-spacing:1px}
-.rv-top .cnt{font-size:11.5px;color:var(--muted);text-align:center}
-.bars div{display:grid;grid-template-columns:24px 1fr 30px;gap:8px;align-items:center;font-size:11px;margin:4px 0;color:var(--muted)}
-.bars i{display:block;height:5px;background:#e4e1da;border-radius:4px;overflow:hidden}
-.bars i b{display:block;height:100%;background:var(--orange)}
-.rate h3{font-size:13px;margin:0 0 6px}
-.rate .pick{display:flex;gap:2px;margin-bottom:8px}
-.rate .pick button{background:none;border:0;font-size:24px;color:#d6d2ca;padding:0 2px;line-height:1}
-.rate .pick button.on{color:var(--orange)}
-.rate textarea{width:100%;font:inherit;font-size:12px;border:1px solid var(--line);padding:8px;min-height:54px;resize:vertical}
-.rate .btn{margin-top:8px;padding:9px 16px}
-.rate .msg{font-size:11px;color:#2f7d55;margin-top:6px;min-height:14px}
-.rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.rcard{border:1px solid var(--line);padding:16px;font-size:12.5px}
-.rcard .stars{color:var(--orange);letter-spacing:1px}
-.rcard h3{font-size:13.5px;margin:6px 0 4px}
-.rcard p{margin:0 0 10px;color:#555;line-height:1.6}
-.rcard .meta{font-size:11px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
-.rcard .meta b{color:var(--ink)}
+/* FAQ laid out like the PDP FAQ */
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);margin-top:4px}
+.block .faq h2{font-family:var(--serif);font-weight:400;color:var(--orange);font-size:clamp(30px,3.4vw,44px);line-height:1.1;margin:0 0 20px}
+.faq p{font-size:13px;max-width:400px;margin:0 0 24px}
+.faq-list{border-top:1px solid var(--orange-dark)}
+.faq-list details{border-bottom:1px solid var(--orange-dark)}
+.faq-list summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:14px 4px;font-size:13.5px}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary::after{content:"+";color:var(--orange);font-weight:600}
+.faq-list details[open] summary::after{content:"−"}
+.faq-list .ans{padding:0 4px 16px;font-size:13px;color:#555}
+/* Reviews laid out like the PDP review section */
+.reviews h2{text-align:center}
+.rv-summary{display:grid;grid-template-columns:1fr 1.3fr 1fr;align-items:center;gap:24px;max-width:920px;margin:28px auto 0;padding-bottom:28px;border-bottom:1px solid var(--line)}
+.rv-avg{display:flex;align-items:center;gap:12px;justify-content:center}
+.rv-avg .big{font-size:40px;font-weight:300}
+.rv-avg small{display:block;font-size:11px;color:var(--muted);margin-top:4px}
+.rv-avg .stars{font-size:18px;color:var(--orange)}
+.bars{border-inline:1px solid var(--line);padding-inline:24px}
+.bars div{display:grid;grid-template-columns:28px 1fr 34px;align-items:center;gap:10px;font-size:11px;color:var(--muted);margin:5px 0}
+.bars div span:first-child{color:var(--ink)}
+.bars div span:first-child::after{content:" ★";color:var(--orange)}
+.bars i{display:block;height:4px;background:#e4e1da;border-radius:4px;overflow:hidden}
+.bars i b{display:block;height:100%;background:#111}
+.rv-summary .wr{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.rv-summary .wr h3{font-size:12px;font-weight:500;margin:0;color:var(--muted)}
+.rv-summary .wr .btn{border-radius:20px;letter-spacing:.04em;text-transform:none;font-size:12px;padding:9px 18px;background:#111;border-color:#111;color:#fff}
+.rv-summary .wr .btn:hover{background:#333}
+.pick{display:flex;gap:2px}
+.pick button{background:none;border:0;font-size:22px;color:#d6d2ca;padding:0 2px;line-height:1;cursor:pointer}
+.pick button.on{color:var(--orange)}
+.rv-summary .msg{font-size:11px;color:#2f7d55;min-height:14px}
+.rv-list{max-width:920px;margin:14px auto 0}
+.review{display:grid;grid-template-columns:170px 1fr auto;gap:16px;padding:20px 0;border-top:1px solid var(--line);font-size:12.5px}
+.review:first-child{border-top:0}
+.review .who{display:flex;gap:10px;align-items:flex-start}
+.avatar{width:32px;height:32px;border-radius:50%;background:#d8d4cc;display:grid;place-items:center;font-weight:600;font-size:12px;color:#555;flex:none}
+.who small{display:block;color:var(--muted);font-size:10.5px}
+.review .head{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.review .head .stars{color:var(--orange)}
+.review .head b{font-weight:600}
+.review p{margin:6px 0 0;color:#555}
+.review .date{font-size:11px;color:var(--muted);text-align:right;white-space:nowrap}
 
 /* Best sellers / explore */
 .sec{border-top:1px solid var(--line);padding-block:50px 40px}
@@ -346,10 +362,9 @@ body.nav-open .scrim{opacity:1;pointer-events:auto}
 @media (max-width:1000px){
   .best{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:38%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
   .best .pcard{scroll-snap-align:start}
-  .rv-top{grid-template-columns:160px minmax(0,1fr)}
-  .rv-top .rate{grid-column:1/-1}
 }
 @media (max-width:900px){
+  .faq{grid-template-columns:1fr}
   .mainnav,.toplinks{display:none}
   .burger{display:inline-flex}
   .hdr{grid-template-columns:auto 1fr auto}
@@ -361,7 +376,12 @@ body.nav-open .scrim{opacity:1;pointer-events:auto}
   .ingr{position:static}
   .explore{grid-template-columns:1fr}
   .feature{border-right:0;padding-right:0}
-  .rgrid{grid-template-columns:1fr 1fr}
+  .rv-summary{grid-template-columns:1fr;text-align:center}
+  .bars{border-inline:0;border-block:1px solid var(--line);padding:16px 0}
+  .review{grid-template-columns:1fr auto}
+  .review .who{grid-column:1 / 2}
+  .review .date{grid-column:2;grid-row:1}
+  .review .content{grid-column:1 / 3}
   .nutri .grid{grid-template-columns:repeat(3,1fr)}
 }
 @media (max-width:600px){
@@ -373,8 +393,6 @@ body.nav-open .scrim{opacity:1;pointer-events:auto}
   .glance{grid-template-columns:1fr 1fr}
   .glance div{border-right:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important}
   .glance div:nth-child(2n){border-right:0!important}
-  .rv-top{grid-template-columns:1fr}
-  .rgrid{grid-template-columns:1fr}
   .cwith .go{display:none}
   .toc .stepnow{display:none}
   .nt-bar{right:10px;left:10px;justify-content:space-between}
@@ -382,7 +400,7 @@ body.nav-open .scrim{opacity:1;pointer-events:auto}
 }
 /* REC 4: print only the recipe */
 @media print{
-  .toplinks,header,.countdown,.cd-slim,.toc,.crumbs,.video,.yt,.actions,.rate-line,.cook,.cwith,.rec-prod,.creator,.block,.sec,.nt-bar,.nt-layer,.nt-pop,.sg-panel,.sg-scrim,.scrim,.mnav,.rec-gap{display:none!important}
+  .toplinks,header,.countdown,.cd-label,.toc,.crumbs,.video,.yt,.actions,.rate-line,.cook,.cwith,.rec-prod,.creator,.block,.sec,.nt-bar,.nt-layer,.nt-pop,.sg-panel,.sg-scrim,.scrim,.mnav,.rec-gap{display:none!important}
   body{font-size:11pt}
   .rhero,.rbody{display:block}
   .ingr{position:static;background:none;padding:0;margin-bottom:16pt}
@@ -423,12 +441,12 @@ body.nav-open .scrim{opacity:1;pointer-events:auto}
     <a href="#">Cookware Concierge <svg class="i" style="width:12px;height:12px"><use href="#i-down"/></svg></a>
     <a href="#">Where to Buy</a><a href="#">Quiz</a><a href="#">Press</a><a href="#">Rewards</a><a href="#">B2B</a>
   </nav>
-  <!-- REC 1 -->
-  <div class="countdown rec-old" data-rec="1" aria-label="Offer ends in">
+  <!-- REC 1: same counter design; After adds the sale name and a link -->
+  <div class="cd-label rec-new">Holiday Sale ends in <span>·</span> <a href="#">Shop the sale</a></div>
+  <div class="countdown" data-rec="1" aria-label="Holiday Sale ends in">
     <div><b data-cd="d">3</b><span>Days</span></div><div><b data-cd="h">14</b><span>Hours</span></div>
     <div><b data-cd="m">6</b><span>Minutes</span></div><div><b data-cd="s">54</b><span>Seconds</span></div>
   </div>
-  <div class="cd-slim rec-new" data-rec="1">Holiday Sale ends in <b data-cd2>3d 14h 06m 54s</b><a href="#">Shop the sale</a></div>
 </header>
 
 <div class="scrim" data-nav-close></div>
@@ -579,28 +597,33 @@ body.nav-open .scrim{opacity:1;pointer-events:auto}
 
   <!-- REC 12 -->
   <section class="block rec-new" data-rec="12" id="faq">
-    <h2>Lobster Mac and Cheese FAQ</h2>
-    <div class="faq" id="faq-list"></div>
+    <div class="faq">
+      <div>
+        <h2>Lobster Mac and Cheese FAQ</h2>
+        <p>If you can’t find the answer you’re looking for, please email us at cookwareconciege@hestan.com and we’ll be happy to help.</p>
+        <a href="#" class="btn btn-orange">Contact Concierge</a>
+      </div>
+      <div class="faq-list" id="faq-list"></div>
+    </div>
   </section>
 
   <!-- REC 13 -->
-  <section class="block rec-new" data-rec="13" id="reviews">
+  <section class="block reviews rec-new" data-rec="13" id="reviews">
     <h2>Ratings &amp; Reviews</h2>
-    <div class="rv-top">
-      <div><div class="big" id="avg">4.8</div><div class="stars">★★★★★</div><div class="cnt" id="cnt">36 ratings</div></div>
+    <div class="rv-summary">
+      <div class="rv-avg"><span class="big" id="avg">4.8</span><div><span class="stars">★★★★★</span><small id="cnt">Based on 36 ratings</small></div></div>
       <div class="bars" id="bars"></div>
-      <div class="rate">
+      <div class="wr">
         <h3>Made this? Rate it</h3>
         <div class="pick" id="pick" role="radiogroup" aria-label="Your rating"></div>
-        <textarea id="rv-text" placeholder="Tell other cooks how it went (optional)" aria-label="Your review"></textarea>
-        <button type="button" class="btn btn-orange" id="rv-send">I Made This</button>
+        <button type="button" class="btn" id="rv-send">I Made This</button>
         <div class="msg" id="rv-msg" aria-live="polite"></div>
       </div>
     </div>
-    <div class="rgrid">
-      <article class="rcard"><div class="stars">★★★★★</div><h3>Date-night winner</h3><p>Tasted exactly like a lobster roll in mac form. The lemon dill butter on top is the move.</p><div class="meta"><b>Rachel P.</b> · Made it Nov 21</div></article>
-      <article class="rcard"><div class="stars">★★★★★</div><h3>Used shrimp, still amazing</h3><p>Swapped in a pound of shrimp to keep it budget friendly. The brioche crumb is so good.</p><div class="meta"><b>Tom H.</b> · Made it Nov 20</div></article>
-      <article class="rcard"><div class="stars">★★★★☆</div><h3>Rich but worth it</h3><p>Next time I'll add a little more lemon juice to the sauce. Made it ahead the night before and it baked perfectly.</p><div class="meta"><b>Priya K.</b> · Made it Nov 19</div></article>
+    <div class="rv-list">
+      <article class="review"><div class="who"><span class="avatar">R</span><div><b>Rachel P.</b><small>Made it</small></div></div><div class="content"><div class="head"><span class="stars">★★★★★</span><b>Date-night winner</b></div><p>Tasted exactly like a lobster roll in mac form. The lemon dill butter on top is the move.</p></div><div class="date">11/21/26</div></article>
+      <article class="review"><div class="who"><span class="avatar">T</span><div><b>Tom H.</b><small>Made it</small></div></div><div class="content"><div class="head"><span class="stars">★★★★★</span><b>Used shrimp, still amazing</b></div><p>Swapped in a pound of shrimp to keep it budget friendly. The brioche crumb is so good.</p></div><div class="date">11/20/26</div></article>
+      <article class="review"><div class="who"><span class="avatar">P</span><div><b>Priya K.</b><small>Made it</small></div></div><div class="content"><div class="head"><span class="stars">★★★★☆</span><b>Rich but worth it</b></div><p>Next time I'll add a little more lemon juice to the sauce. Made it ahead the night before and it baked perfectly.</p></div><div class="date">11/19/26</div></article>
     </div>
   </section>
 
@@ -639,7 +662,7 @@ body.nav-open .scrim{opacity:1;pointer-events:auto}
 (function(){
   var $ = function(s){ return document.querySelector(s); }, body = document.body;
 
-  // ---------- Countdown (both versions) ----------
+  // ---------- Countdown ----------
   var end = Date.now() + (((3 * 24 + 14) * 60 + 6) * 60 + 54) * 1000;
   var cd = {}; ['d','h','m','s'].forEach(function(k){ cd[k] = document.querySelector('[data-cd="'+k+'"]'); });
   var pad = function(n){ return (n < 10 ? '0' : '') + n; };
@@ -647,7 +670,6 @@ body.nav-open .scrim{opacity:1;pointer-events:auto}
     var t = Math.max(0, Math.floor((end - Date.now()) / 1000));
     var d = Math.floor(t / 86400), h = Math.floor(t % 86400 / 3600), m = Math.floor(t % 3600 / 60), s = t % 60;
     cd.d.textContent = d; cd.h.textContent = h; cd.m.textContent = m; cd.s.textContent = s;
-    $('[data-cd2]').textContent = d + 'd ' + h + 'h ' + pad(m) + 'm ' + pad(s) + 's';
   }
   setInterval(tick, 1000);
 
@@ -708,8 +730,8 @@ body.nav-open .scrim{opacity:1;pointer-events:auto}
   var total = DIST.reduce(function(a, b){ return a + b; }, 0);
   var avg = (DIST.reduce(function(a, n, i){ return a + n * (5 - i); }, 0) / total).toFixed(1);
   $('#avg').textContent = avg; $('#avg-top').textContent = avg;
-  $('#cnt').textContent = total + ' ratings'; $('#cnt-top').textContent = total + ' ratings';
-  $('#bars').innerHTML = DIST.map(function(n, i){ return '<div><span>' + (5 - i) + '★</span><i><b style="width:' + (n / total * 100) + '%"></b></i><span>' + n + '</span></div>'; }).join('');
+  $('#cnt').textContent = 'Based on ' + total + ' ratings'; $('#cnt-top').textContent = total + ' ratings';
+  $('#bars').innerHTML = DIST.map(function(n, i){ return '<div><span>' + (5 - i) + '</span><i><b style="width:' + (n / total * 100) + '%"></b></i><span>' + n + '</span></div>'; }).join('');
   var pick = 0;
   $('#pick').innerHTML = [1,2,3,4,5].map(function(n){ return '<button type="button" role="radio" aria-checked="false" aria-label="' + n + ' star' + (n > 1 ? 's' : '') + '" data-n="' + n + '">★</button>'; }).join('');
   $('#pick').addEventListener('click', function(e){
@@ -753,7 +775,7 @@ body.nav-open .scrim{opacity:1;pointer-events:auto}
 
 <script>
 window.RECIPE_RECS = [
-  {n:1, title:'Slimmer sale countdown', canva:'A tall countdown band between the navigation and the recipe, pushing the recipe below the fold on phones.', rec:'A one-line countdown bar with a "Shop the sale" link.', why:'Gets the recipe image and title above the fold, which helps Largest Contentful Paint and keeps readers engaged.'},
+  {n:1, title:'Name the sale and link to it', canva:'A countdown with no label or link, so it is not clear what is ending or where to go.', rec:'Keep the countdown design as it is. Add a small "Holiday Sale ends in · Shop the sale" line above it, linking to the sale page.', why:'A countdown without context reads as noise. Naming the offer and linking to it turns the band into a useful internal link to the sale page instead of dead space above the recipe.'},
   {n:2, title:'Breadcrumb', canva:'No breadcrumb.', rec:'Home › Recipes › Seafood › Lobster Roll Mac and Cheese, with BreadcrumbList schema.', why:'Shows the recipe hierarchy in search results and links the recipe back to its category page.'},
   {n:3, title:'Byline, date and rating', canva:'The creator appears only on the video bar ("By: Zimmy\'s Nook"); no date, rating or way to skip to the recipe.', rec:'Author, "Made with Hestan Cookware", publish date, star rating linked to reviews, FAQ link, and Jump to Recipe / Print / Save / Share buttons.', why:'Authorship and freshness are trust signals (E-E-A-T). Jump to Recipe is the most-used control on recipe pages and keeps impatient visitors from bouncing.'},
   {n:4, title:'Print-friendly recipe', canva:'A print icon that would print the whole page, including navigation and promos.', rec:'A print stylesheet that keeps only the title, summary, ingredients and steps.', why:'Saves ink and paper and is a top request from home cooks. Avoids a separate printable URL that could duplicate content.'},
@@ -764,8 +786,8 @@ window.RECIPE_RECS = [
   {n:9, title:'Tips, substitutions & storage', canva:'Not in the design.', rec:'Make-ahead, lobster substitutes, pasta choice, storing and reheating, and freezing.', why:'Answers the follow-up "can I…?" searches and adds genuine depth beyond the recipe card.'},
   {n:10, title:'Nutrition per serving', canva:'Not in the design.', rec:'Calories, protein, fat, carbs and sodium per serving. Values are TBC until calculated.', why:'Nutrition appears in recipe rich results and is a common filter for health-conscious cooks.'},
   {n:11, title:'Creator bio upgrade', canva:'A creator card with a generic "Learn More" link.', rec:'"Made with Hestan Cookware" label, more recipes by the creator, and website, YouTube and Instagram links.', why:'Strengthens E-E-A-T and builds an author hub that collects the creator\'s recipes.'},
-  {n:12, title:'FAQ with schema', canva:'No FAQ.', rec:'Questions (make ahead, freezing, substitutes, pasta, pan, reheating), rendered from the same FAQPage schema so the two always match.', why:'Targets "People also ask" boxes and the questions AI assistants are asked about this dish.'},
-  {n:13, title:'Ratings & "I made this"', canva:'No ratings or reviews on the recipe.', rec:'Average rating, distribution, a rate-this-recipe widget and review cards. Ratings and reviews are illustrative.', why:'Star ratings in recipe results lift click-through. aggregateRating must come from real on-page ratings.'},
+  {n:12, title:'FAQ with schema', canva:'No FAQ.', rec:'Questions (make ahead, freezing, substitutes, pasta, pan, reheating), rendered from the same FAQPage schema so the two always match. Laid out like the PDP FAQ: heading and Concierge contact on the left, accordion on the right.', why:'Targets "People also ask" boxes and the questions AI assistants are asked about this dish.'},
+  {n:13, title:'Ratings & "I made this"', canva:'No ratings or reviews on the recipe.', rec:'Average rating, distribution, a rate-this-recipe widget and reviews, laid out like the PDP review section (summary band, then review rows). Ratings and reviews are illustrative.', why:'Star ratings in recipe results lift click-through. aggregateRating must come from real on-page ratings.'},
   {n:14, title:'Cookware for This Recipe', canva:'"Shop Best Sellers" shows skillets and a 10-piece set that are not used in this recipe.', rec:'The cookware used in the steps, labelled with the step it is used in, plus one best seller.', why:'Relevant products convert better than generic best sellers, and the links stay on-topic.'}
 ];
 window.RECIPE_TODO = [

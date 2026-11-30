@@ -629,12 +629,9 @@ body.nav-open .scrim{opacity:1;pointer-events:auto}
       <div class="crumb">NanoBond <span>|</span> <span>Molecular Titanium</span></div>
       <h1>NanoBond® Molecular Titanium Cookware</h1>
       <div class="rating rec-old" data-rec="2"><span class="stars">★★★★★</span> 1,853 Reviews</div>
-      <!-- REC 2: rating links + Customers say -->
+      <!-- REC 2: rating links -->
       <div class="rating-x rec-new" data-rec="2">
         <div class="rating"><span class="stars">★★★★★</span><b>5.0</b><a href="#reviews">1,853 reviews</a><span class="sep">|</span><a href="#faq">Questions? See FAQ</a></div>
-        <div class="aisum"><b><i>✦</i> Customers say:</b> Even heating, easy cleanup and a mirror finish that still looks new, with many calling it worth the investment.
-          <div class="t"><span>Size</span><span>Weight</span><span>Heat</span><span>Temperature</span><span>Cleaning</span></div>
-        </div>
       </div>
       <div class="price"><span class="now" data-price>$199.95</span><span class="was" data-was>$300.00</span><span class="badge" data-save>Save $100.05</span></div>
 
@@ -936,31 +933,8 @@ body.nav-open .scrim{opacity:1;pointer-events:auto}
   <div class="wrap">
     <h2 class="h2">Customer Reviews</h2>
 
-    <!-- REC 3: prototype-style review grid -->
-    <div class="rv-new rec-new" data-rec="3">
-      <div class="rv-sum">
-        <div class="rv-score"><div class="big">5.0</div><div class="stars">★★★★★</div><div class="cnt">1,853 reviews</div></div>
-        <div class="rv-ai">
-          <div class="lbl">✦ Customers say <small>AI-generated from customer reviews</small></div>
-          <p>Reviewers praise the fast, even heating and how easily the pans clean up, even after searing. Many mention the mirror finish still looking new, and call the titanium skillets worth the investment.</p>
-          <div class="tags"><span>Size</span><span>Weight</span><span>Heat</span><span>Temperature</span><span>Cleaning</span></div>
-        </div>
-        <div class="bars" aria-label="Rating distribution">
-          <div><span>5</span><i><b style="width:98.6%"></b></i><span>99%</span></div>
-          <div><span>4</span><i><b style="width:1%"></b></i><span>1%</span></div>
-          <div><span>3</span><i><b style="width:.5%"></b></i><span>&lt;1%</span></div>
-          <div><span>2</span><i><b style="width:0"></b></i><span>0%</span></div>
-          <div><span>1</span><i><b style="width:.5%"></b></i><span>&lt;1%</span></div>
-        </div>
-      </div>
-      <div class="rv-photos">
-        <img src="images/adv-1.jpg" alt="" loading="lazy"><img src="images/adv-2.jpg" alt="" loading="lazy"><img src="images/adv-3.jpg" alt="" loading="lazy"><img src="images/adv-4.jpg" alt="" loading="lazy"><img src="images/size-medium.jpg" alt="" loading="lazy"><img src="images/adv-5.jpg" alt="" loading="lazy"><img src="images/size-set.jpg" alt="" loading="lazy">
-      </div>
-      <div class="rv-grid" id="rv-grid"></div>
-      <div class="rv-actions"><button type="button" class="btn btn-black" id="rv-more">Read All 1,853 Reviews</button><a href="#" class="btn">Write a Review</a></div>
-    </div>
-
-    <div class="rec-old" data-rec="3">
+    <!-- Review section as in the Canva design -->
+    <div>
     <div class="rv-summary">
       <div class="rv-avg"><span class="big">5</span><div><span class="stars">★★★★★</span><small>Based on 786 reviews</small></div></div>
       <div class="bars">
@@ -1000,7 +974,7 @@ body.nav-open .scrim{opacity:1;pointer-events:auto}
 
       <div class="pager"><button type="button">‹</button><button type="button" aria-current="page">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button><button type="button">›</button></div>
     </div>
-    </div><!-- /rec-old -->
+    </div>
   </div>
 </section>
 </main>
@@ -1128,29 +1102,6 @@ body.nav-open .scrim{opacity:1;pointer-events:auto}
     '</article>';
   }).join('');
   document.getElementById('review-list').innerHTML = html;
-
-  // REC 3: review cards grid (first 6 visible, rest behind "Read All")
-  var SHOW = 6;
-  document.getElementById('rv-grid').innerHTML = reviews.map(function(r, i){
-    return '<article class="rv-card"'+(i >= SHOW ? ' hidden' : '')+'>'+
-      '<div class="stars" aria-label="5 out of 5 stars">★★★★★</div>'+
-      (r[1] ? '<h3>'+r[1]+'</h3>' : '')+
-      '<p>'+r[2]+'</p>'+
-      '<div class="rv-meta"><b>'+r[0]+'</b><span>Verified Buyer · '+r[3]+'</span>'+(r[4] ? '<span>'+r[4]+'</span>' : '')+'</div>'+
-    '</article>';
-  }).join('');
-  var more = document.getElementById('rv-more');
-  more.addEventListener('click', function(){
-    var hidden = document.querySelectorAll('#rv-grid .rv-card[hidden]');
-    if (hidden.length) {
-      hidden.forEach(function(c){ c.hidden = false; });
-      more.textContent = 'Show Fewer Reviews';
-    } else {
-      document.querySelectorAll('#rv-grid .rv-card').forEach(function(c, i){ c.hidden = i >= SHOW; });
-      more.textContent = 'Read All 1,853 Reviews';
-      document.getElementById('reviews').scrollIntoView({behavior:'smooth'});
-    }
-  });
 })();
 </script>
 
@@ -1161,14 +1112,10 @@ window.RECS = [
    canva:'No breadcrumb. The only path cue is the "NANOBOND | MOLECULAR TITANIUM" label above the title.',
    rec:'Visible breadcrumb above the product: Home › Cookware › NanoBond® › Molecular Titanium › product, with matching BreadcrumbList structured data.',
    why:'Google can show the breadcrumb path in search results instead of a raw URL, and the links pass authority to the NanoBond collection pages. Shoppers arriving from search get one-click routes back to browse.'},
-  {n:2, title:'Rating links + "Customers say" in the buy box',
-   canva:'Stars and "1,853 Reviews" as plain text. The "Customers say" summary sits at the very bottom of the page.',
-   rec:'Score (5.0), review count linked to the reviews, a "Questions? See FAQ" link, and a one-line Customers say summary with topic chips, right under the title.',
-   why:'Puts social proof next to the price, where the buying decision happens. The links answer "is it good?" and "will it work for me?" without scrolling past ten sections.'},
-  {n:3, title:'Compact review grid',
-   canva:'A long single-column list (one row per review with helpful votes), search/rating filters and pagination. The summary text describes the ProBond 10-piece set, not NanoBond.',
-   rec:'Prototype-style layout: a summary band (score, Customers say, topic chips, rating bars), review photos, then a 3-column grid of review cards with "Read All" and "Write a Review" buttons.',
-   why:'Shows six reviews in roughly the height of two list rows, leads with the summary, and stacks to one column on phones. The summary now describes this product.'}
+  {n:2, title:'Rating links in the buy box',
+   canva:'Stars and "1,853 Reviews" as plain text, with no links.',
+   rec:'Score (5.0), review count linked to the reviews, and a "Questions? See FAQ" link, right under the title. The "Customers say" summary stays in the review section.',
+   why:'Puts social proof next to the price, where the buying decision happens. The links answer "is it good?" and "will it work for me?" without scrolling past ten sections.'}
 ];
 (function(){
   var RECS = window.RECS, body = document.body;
